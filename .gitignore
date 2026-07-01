@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+env/
+venv/
+ENV/
+
+# Build and Cache directories
+.next/
+frontend/.next/
+out/
+build/
+dist/
+.tscbuildinfo
+tsconfig.tsbuildinfo
+frontend/tsconfig.tsbuildinfo
+
+# Python Cache & Build
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Local Logs & Generated Videos
+*.log
+backend.log
+frontend.log
+outputs/
+backend/outputs/
+backend/test_job/
+*.mp4
+*.srt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Environment variables & secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env

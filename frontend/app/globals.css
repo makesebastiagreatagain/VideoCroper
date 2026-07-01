@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────── CSS custom properties ─────────── */
+:root {
+  --color-surface:       #0f0f13;
+  --color-surface-card:  #16161e;
+  --color-surface-hover: #1e1e2e;
+  --color-brand:         #d946ef;
+  --color-brand-light:   #e879f9;
+  --color-accent:        #818cf8;
+}
+
+/* ─────────── base ─────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: #e2e8f0;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+/* ─────────── selection ─────────── */
+::selection {
+  background: rgba(217, 70, 239, 0.35);
+  color: #fff;
+}
+
+/* ─────────── scrollbar ─────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: #3a3a4e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+
+/* ─────────── shimmer skeleton ─────────── */
+@layer components {
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04) 0%,
+      rgba(255,255,255,0.10) 40%,
+      rgba(255,255,255,0.04) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  /* glassmorphism card */
+  .glass {
+    background: rgba(22, 22, 30, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #e879f9 0%, #818cf8 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* neon glow button */
+  .btn-brand {
+    @apply relative overflow-hidden rounded-xl px-8 py-4 font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #c026d3 0%, #7c3aed 100%);
+    box-shadow: 0 0 20px rgba(192, 38, 211, 0.4), 0 4px 16px rgba(0,0,0,0.4);
+  }
+  .btn-brand:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(192, 38, 211, 0.6), 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .btn-brand:active {
+    transform: translateY(0);
+  }
+  .btn-brand::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  }
+
+  /* download button */
+  .btn-download {
+    @apply flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-200;
+    background: rgba(217, 70, 239, 0.12);
+    border: 1px solid rgba(217, 70, 239, 0.35);
+    color: #e879f9;
+  }
+  .btn-download:hover {
+    background: rgba(217, 70, 239, 0.22);
+    border-color: rgba(217, 70, 239, 0.6);
+    box-shadow: 0 0 12px rgba(217, 70, 239, 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* progress bar track */
+  .progress-track {
+    @apply relative h-2 w-full overflow-hidden rounded-full;
+    background: rgba(255,255,255,0.07);
+  }
+  .progress-fill {
+    @apply absolute left-0 top-0 h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #c026d3, #818cf8, #38bdf8);
+    box-shadow: 0 0 10px rgba(192, 38, 211, 0.7);
+  }
+}
+
+/* ─────────── animations ─────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0;   }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+.animate-float    { animation: float 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 3s linear infinite; }
+
+/* staggered children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }

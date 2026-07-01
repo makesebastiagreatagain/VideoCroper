@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🚀 Start App (All-in-One)",
+      "type": "shell",
+      "command": "${workspaceFolder}/run.sh",
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/run.ps1"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "runOptions": {
+        "runOn": "default"
+      }
+    },
+    {
+      "label": "🐍 Start Backend Only",
+      "type": "shell",
+      "command": "bash start_backend.sh",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/c",
+          "start_backend.sh"
+        ]
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "⚛️ Start Frontend Only",
+      "type": "shell",
+      "command": "bash start_frontend.sh",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/c",
+          "start_frontend.sh"
+        ]
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ]
+}
